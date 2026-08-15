@@ -1,5 +1,5 @@
 # Alert 02 — CVE-2025-53770 SharePoint ToolShell (Bypass de Autenticação e RCE)
-**Data da investigação:** 12/08/2026
+**Data da investigação:** 13/08/2026
 **Plataforma:** LetsDefend
 **Alerta:** SOC342 - CVE-2025-53770 Bypass de autenticação e execução remota de código no SharePoint ToolShell
 **Severidade:** Crítico

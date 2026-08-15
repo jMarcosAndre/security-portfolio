@@ -1,6 +1,6 @@
 # Alert 03 — Phishing com Anexo Malicioso Explorando CVE-2025-21298 (Windows OLE Zero-Click RCE)
 
-**Data da investigação:** 13/08/2026
+**Data da investigação:** 15/08/2026
 **Plataforma:** LetsDefend
 **Alerta:** Phishing direcionado ao usuário Austin@letsdefend.io
 **Severidade:** Crítico
