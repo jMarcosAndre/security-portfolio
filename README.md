@@ -29,7 +29,7 @@ Estudante de Análise e Desenvolvimento de Sistemas na FATEC Botucatu, com Inici
 
 | Projeto | Descrição | Status |
 |---|---|---|
-| Mini-SOC caseiro (Wazuh + Atomic Red Team) | SIEM próprio simulando técnicas MITRE ATT&CK e criando regras de detecção | Planejado |
+| Mini-SOC caseiro (Wazuh + Atomic Red Team) | SIEM próprio simulando técnicas MITRE ATT&CK e criando regras de detecção | Em Andamento |
 | Script de consulta de IOC | Automação em consulta de IPs/hashes via VirusTotal e AbuseIPDB | Planejado |
 | Ponte pra nuvem (CloudTrail/GuardDuty) | Integração de logs de nuvem AWS ao SIEM + CSPM com Terraform/Checkov | Planejado |
 | Regras Sigma | Conversão de detecções pra formato universal, versionadas | Planejado |
