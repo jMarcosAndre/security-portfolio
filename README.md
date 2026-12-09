@@ -42,7 +42,7 @@ Todos os indicadores (IPs, domínios e URLs) estão com defang (`hxxp`, `[.]`) p
 
 | Ordem | Projeto | Descrição | Status |
 |---|---|---|---|
-| 1 | Reconhecimento no Mini-SOC | Simular port scan com Nmap (T1046), criar a regra de detecção no Wazuh e analisar o tráfego capturado no Wireshark | Planejado |
+| 1 | Investigação de tráfego malicioso (PCAP) | Análise no Wireshark de uma captura real de infecção: identificar o host comprometido, o download do malware e a comunicação com o C2, extrair IOCs e entregar um relatório de incidente | Planejado |
 | 2 | Análise estática de malware | Triagem de um executável suspeito com pestudio e strings: hashes, importações, IOCs e decodificação de dados ocultos | Planejado |
 | 3 | Enriquecimento automático de IOCs | Script em Python que recebe IPs, domínios e hashes, consulta VirusTotal e AbuseIPDB e gera um relatório pronto para o chamado | Planejado |
 | 4 | Governança do Mini-SOC | Mapeamento do laboratório ao NIST CSF 2.0, política de incidentes e playbooks de resposta (NIST SP 800-61) para os ataques simulados | Planejado |
