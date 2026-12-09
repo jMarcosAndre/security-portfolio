@@ -35,6 +35,7 @@ Laboratório com 3 VMs isoladas (Manager, Victim e Attacker) para simular ataque
 | [Caso 03: phishing "Bradesco Livelo"](writeups/phishing-analysis/analysis-03.md) | E-mail de phishing real | T1566.002, T1204.001, T1036, T1584 | Phishing confirmado |
 | [Health Hazard: ataque de supply chain via npm](writeups/tryhackme-labs/health-hazard.md) | Lab TryHackMe | T1195.002, T1059, T1027 | Verdadeiro positivo, crítico |
 | [Eviction: CTI com ATT&CK Navigator](writeups/tryhackme-labs/eviction-mitre-navigator.md) | Lab TryHackMe | Mapeamento de TTPs de um APT | Exercício de inteligência |
+| [Relatório de inteligência 01: golpe dos pontos expirando](writeups/threat-intelligence/cti-01-golpe-pontos-livelo.md) | Inteligência de ameaças (CTI) | T1583.003, T1598.003, T1656, T1027 | Campanha persistente, confiança moderada |
 
 Todos os indicadores (IPs, domínios e URLs) estão com defang (`hxxp`, `[.]`) para evitar cliques acidentais.
 
@@ -69,5 +70,6 @@ projects/
 writeups/
   letsdefend-alerts/     alertas investigados no LetsDefend
   phishing-analysis/     análises de e-mails de phishing
+  threat-intelligence/   relatórios de inteligência de ameaças
   tryhackme-labs/        laboratórios do TryHackMe
 ```
