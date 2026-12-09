@@ -59,6 +59,8 @@ A incoerência entre o remetente exibido (Bradesco) e a infraestrutura técnica 
 - Buscar nos logs de e-mail pelo Message-ID e pelo IP `137[.]184[.]34[.]4`, e caçar por outros remetentes seguindo a convenção `root@ubuntu-s-*` de droplet, indicando possível reuso da mesma infraestrutura em outras campanhas.
 - Caso algum usuário tenha clicado/submetido dados: reset imediato de credenciais bancárias e do portal Livelo, e contato com o time antifraude da instituição financeira.
 
+> Este caso foi aprofundado no [Relatório de Inteligência 01](../threat-intelligence/cti-01-golpe-pontos-livelo.md), que revisa o mapeamento ATT&CK e avalia a campanha como um todo.
+
 ## O que aprendi
 
 A combinação de infraestrutura VPS descartável, operada diretamente como root, com corpo de e-mail codificado em Base64, representa um padrão mais sofisticado que os Casos 01 e 02: o atacante não depende de comprometer um site de terceiro (como no Caso 01), mas provisiona sua própria infraestrutura efêmera sob demanda, reduzindo o tempo de exposição de cada campanha e dificultando o bloqueio reativo baseado só em reputação de domínio. Reforça a importância de olhar o Return-Path, o header `Received` e o hostname de origem, não só o campo From exibido, para identificar esse tipo de infraestrutura descartável, além do valor de correlacionar o Message-ID para caça de campanha em escala.
