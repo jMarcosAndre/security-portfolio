@@ -31,7 +31,6 @@ Rede interna dedicada (`soclab`) no VirtualBox, com adaptador host-only adiciona
 |---|---|---|---|
 | SSH Brute Force | T1110 — Brute Force | Autenticação | Concluído, regra padrão e customizada comparadas |
 | SQL Injection (via DVWA) | T1190 — Exploit Public-Facing Application | Aplicação web | Concluído, regra padrão e customizada comparadas |
-| Port Scan (Nmap) | T1046 — Network Service Discovery | Reconhecimento | Planejado, próximo passo |
 
 Os dois vetores já concluídos (T1110 e T1190) foram escolhidos por cobrirem superfícies de ataque distintas — autenticação e aplicação web — gerando tipos de log diferentes, o que torna a comparação entre regras padrão e customizadas mais significativa.
 
@@ -64,7 +63,6 @@ Os dois vetores já concluídos (T1110 e T1190) foram escolhidos por cobrirem su
 - [x] Execução dos ataques com regras padrão + captura de resultados
 - [x] Criação de regras customizadas + repetição dos ataques
 - [x] Comparação de taxa de detecção (padrão x customizada)
-- [ ] Execução e análise do vetor de Port Scan (T1046)
 
 ## Documentação detalhada
 
