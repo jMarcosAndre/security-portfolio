@@ -1,10 +1,10 @@
-# Alert 01 — Escalação de Privilégio via Exploração de CVE-2024-49138
+# Alert 01: Escalação de Privilégio via Exploração de CVE-2024-49138
 
 **Data da investigação:** 11/08/2026
 **Plataforma:** LetsDefend
 **Alerta:** SOC335 - CVE-2024-49138 Exploitation Detected
 **Severidade:** Medium
-**Classificação final:** True Positive — Crítico
+**Classificação final:** True Positive, Crítico
 
 ## Contexto do alerta
 
@@ -20,7 +20,7 @@ O controle de segurança marcou o evento como "Allowed", indicando falha de prev
 
 ## Conclusão
 
-Classificação: **True Positive — Crítico**.
+Classificação: **True Positive, Crítico**.
 
 Recomenda-se isolamento imediato do host, término do processo malicioso, análise do arquivo "svohost.exe", e verificação de outros hosts na rede com o mesmo hash ou padrão de comportamento.
 

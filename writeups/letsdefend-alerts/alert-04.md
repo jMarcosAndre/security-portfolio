@@ -1,10 +1,10 @@
-# Alert 04 — Lumma Stealer via Phishing com Técnica Click Fix e DLL Side-Loading
+# Alert 04: Lumma Stealer via Phishing com Técnica Click Fix e DLL Side-Loading
 
 **Data da investigação:** [06/10/2026]
 **Plataforma:** LetsDefend
-**Alerta:** SOC338 — Lumma Stealer — DLL Side-Loading via Click Fix Phishing, direcionado ao usuário <dylan@letsdefend.io>
+**Alerta:** SOC338: Lumma Stealer, DLL Side-Loading via Click Fix Phishing, direcionado ao usuário <dylan@letsdefend.io>
 **Severidade:** Crítico
-**Classificação final:** True Positive — Crítico
+**Classificação final:** True Positive, Crítico
 
 ## Contexto do alerta
 
@@ -14,7 +14,7 @@ Um e-mail enviado para o usuário "<dylan@letsdefend.io>" tinha como assunto "Up
 
 **Análise do remetente e domínio:** o domínio "windows-update.site" não possui relação legítima com a Microsoft, e o padrão de nome segue técnica clássica de typosquatting usada para induzir confiança da vítima.
 
-**Análise do link e do site de destino:** o link contido no e-mail redireciona para um site já classificado como malicioso. A página utiliza a técnica **Click Fix**, onde o próprio site instrui a vítima a copiar e colar manualmente um comando no PowerShell, disfarçado de correção ou verificação necessária do sistema — contornando proteções tradicionais por depender da execução manual da própria vítima dentro de um terminal legítimo.
+**Análise do link e do site de destino:** o link contido no e-mail redireciona para um site já classificado como malicioso. A página utiliza a técnica **Click Fix**, onde o próprio site instrui a vítima a copiar e colar manualmente um comando no PowerShell, disfarçado de correção ou verificação necessária do sistema, contornando proteções tradicionais por depender da execução manual da própria vítima dentro de um terminal legítimo.
 
 **Análise do IP de origem:** o IP associado ao envio do e-mail (132.232.40.201) já está catalogado como suspeito, com histórico de uso em ações fraudulentas, reforçando que não se trata de infraestrutura isolada e sim de campanha já conhecida.
 
@@ -28,7 +28,7 @@ Um e-mail enviado para o usuário "<dylan@letsdefend.io>" tinha como assunto "Up
 
 ## Conclusão
 
-Classificação: **True Positive — Crítico**.
+Classificação: **True Positive, Crítico**.
 
 **Recomendação:**
 
@@ -41,4 +41,4 @@ Classificação: **True Positive — Crítico**.
 
 ## O que aprendi
 
-A importância de reconhecer a técnica Click Fix como vetor de execução, já que ela não depende de exploração de vulnerabilidade técnica e sim de engenharia social aplicada diretamente sobre a ação do usuário dentro de um terminal legítimo do sistema — tornando a simples reputação de domínio e IP, combinada ao mapeamento MITRE ATT&CK completo, essencial para confirmar o veredito mesmo sem análise de binário disponível.
+A importância de reconhecer a técnica Click Fix como vetor de execução, já que ela não depende de exploração de vulnerabilidade técnica e sim de engenharia social aplicada diretamente sobre a ação do usuário dentro de um terminal legítimo do sistema, tornando a simples reputação de domínio e IP, combinada ao mapeamento MITRE ATT&CK completo, essencial para confirmar o veredito mesmo sem análise de binário disponível.

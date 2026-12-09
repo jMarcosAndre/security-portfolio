@@ -1,7 +1,7 @@
-# Caso 02 — Phishing "Security Alert" com Falsa Precisão Geográfica
+# Caso 02: Phishing "Security Alert" com Falsa Precisão Geográfica
 
 **Data da investigação:** [28/08/2026]
-**Fonte:** Dataset Kaggle — Phishing Email Dataset
+**Fonte:** Dataset Kaggle, Phishing Email Dataset
 **Classificação final:** Phishing confirmado
 
 ## Contexto
@@ -12,13 +12,13 @@ E-mail com assunto "someone has your password", alegando vir de um "Email Admini
 
 **Indicadores identificados:**
 
-- Domínio do remetente (`webmail[.]com`) incompatível com uma comunicação oficial de segurança — provedor de e-mail genérico, não institucional.
+- Domínio do remetente (`webmail[.]com`) incompatível com uma comunicação oficial de segurança: provedor de e-mail genérico, não institucional.
 - Gatilho de urgência: menção a risco de "conta sequestrada" (hijacked).
 - Uso de falsa precisão geográfica (cidade + IP específicos) para aumentar a credibilidade do alarme, técnica mais sofisticada que um alerta genérico.
 - Link de ação ("Change Password") sem exibição da URL de destino real.
 - Cláusula de não resposta ("replies... can not be delivered"), impedindo verificação direta pela vítima.
 
-**Achado operacional relevante:** a lista de destinatários da campanha (centenas de endereços de e-mail) apareceu **visível no corpo da mensagem**, em vez de oculta via BCC — indicando falha operacional do atacante e confirmando se tratar de uma campanha de disparo em massa, não um ataque direcionado (spear phishing).
+**Achado operacional relevante:** a lista de destinatários da campanha (centenas de endereços de e-mail) apareceu **visível no corpo da mensagem**, em vez de oculta via BCC, indicando falha operacional do atacante e confirmando se tratar de uma campanha de disparo em massa, não um ataque direcionado (spear phishing).
 
 ## Conclusão
 

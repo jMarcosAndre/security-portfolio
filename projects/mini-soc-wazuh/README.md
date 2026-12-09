@@ -1,6 +1,6 @@
-# Mini-SOC Homelab — Wazuh + MITRE ATT&CK
+# Mini-SOC Homelab: Wazuh + MITRE ATT&CK
 
-Laboratório de SOC caseiro, isolado em rede interna, construído para caracterizar vetores de ataque comuns e avaliar a eficácia de detecção de um SIEM open source (Wazuh) — apresentado no JORNACITEC (Fatec Botucatu).
+Laboratório de SOC caseiro, isolado em rede interna, construído para caracterizar vetores de ataque comuns e avaliar a eficácia de detecção de um SIEM open source (Wazuh), apresentado no JORNACITEC (Fatec Botucatu).
 
 ## Tese central do projeto
 
@@ -13,7 +13,7 @@ A eficácia de um SIEM não depende só da ferramenta em si, mas do ciclo comple
 | VM | Papel | SO | IP |
 |---|---|---|---|
 | Manager | Servidor Wazuh (dashboard, engine de correlação) | Ubuntu Server 24.04 LTS | 10.0.0.10 |
-| Victim | Alvo dos ataques — SSH exposto + DVWA (via Docker) + agente Wazuh | Ubuntu Server 24.04 LTS | 10.0.0.20 |
+| Victim | Alvo dos ataques: SSH exposto + DVWA (via Docker) + agente Wazuh | Ubuntu Server 24.04 LTS | 10.0.0.20 |
 | Attacker | Origem dos ataques simulados | Kali Linux | 10.0.0.30 |
 
 ```mermaid
@@ -29,10 +29,10 @@ Rede interna dedicada (`soclab`) no VirtualBox, com adaptador host-only adiciona
 
 | Vetor | Técnica MITRE ATT&CK | Superfície atacada | Status |
 |---|---|---|---|
-| SSH Brute Force | T1110 — Brute Force | Autenticação | Concluído, regra padrão e customizada comparadas |
-| SQL Injection (via DVWA) | T1190 — Exploit Public-Facing Application | Aplicação web | Concluído, regra padrão e customizada comparadas |
+| SSH Brute Force | T1110: Brute Force | Autenticação | Concluído, regra padrão e customizada comparadas |
+| SQL Injection (via DVWA) | T1190: Exploit Public-Facing Application | Aplicação web | Concluído, regra padrão e customizada comparadas |
 
-Os dois vetores já concluídos (T1110 e T1190) foram escolhidos por cobrirem superfícies de ataque distintas — autenticação e aplicação web — gerando tipos de log diferentes, o que torna a comparação entre regras padrão e customizadas mais significativa.
+Os dois vetores já concluídos (T1110 e T1190) foram escolhidos por cobrirem superfícies de ataque distintas, autenticação e aplicação web, gerando tipos de log diferentes, o que torna a comparação entre regras padrão e customizadas mais significativa.
 
 ## Resultados
 
@@ -40,17 +40,17 @@ Os dois vetores já concluídos (T1110 e T1190) foram escolhidos por cobrirem su
 
 | Condição | Regra | Td | Falso Positivo |
 |---|---|---|---|
-| Padrão | 40112 — Multiple authentication failures followed by a success | 27s | Sim — regra 2502 classificou 2 tentativas legítimas como ataque |
-| Customizada | 100010 — 8+ falhas em 30s do mesmo IP | 7s | Não |
+| Padrão | 40112: Multiple authentication failures followed by a success | 27s | Sim: regra 2502 classificou 2 tentativas legítimas como ataque |
+| Customizada | 100010: 8+ falhas em 30s do mesmo IP | 7s | Não |
 
 ### SQL Injection (T1190)
 
 | Condição | Regra | Td | Severidade / MITRE |
 |---|---|---|---|
-| Padrão | 31164 — SQL injection attempt | 49s | Nível 6, sem tag MITRE |
-| Customizada | 100020 — herda da 31164, eleva severidade | 45s | Nível 12, T1190 mapeado |
+| Padrão | 31164: SQL injection attempt | 49s | Nível 6, sem tag MITRE |
+| Customizada | 100020: herda da 31164, eleva severidade | 45s | Nível 12, T1190 mapeado |
 
-**Achado principal:** a regra padrão de SQLi não é um "ponto cego" — ela detecta o ataque, mas com severidade baixa demais para ser acionável em ambiente de produção com volume real de alertas. O ganho da engenharia de detecção, nesse caso, não foi velocidade, foi **priorização**.
+**Achado principal:** a regra padrão de SQLi não é um "ponto cego": ela detecta o ataque, mas com severidade baixa demais para ser acionável em ambiente de produção com volume real de alertas. O ganho da engenharia de detecção, nesse caso, não foi velocidade, foi **priorização**.
 
 ## Status atual
 
@@ -69,7 +69,7 @@ Os dois vetores já concluídos (T1110 e T1190) foram escolhidos por cobrirem su
 - [Setup completo do ambiente](./setup.md)
 - [Desafios técnicos e soluções](./troubleshooting.md)
 - [Regras customizadas do Wazuh](./rules/local_rules.xml)
-- Resultados completos — ver seção "Resultados" acima e tabela de regras em `setup.md`
+- Resultados completos: ver seção "Resultados" acima e tabela de regras em `setup.md`
 
 ## Tecnologias
 
