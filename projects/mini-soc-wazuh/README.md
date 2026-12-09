@@ -16,6 +16,13 @@ A eficácia de um SIEM não depende só da ferramenta em si, mas do ciclo comple
 | Victim | Alvo dos ataques — SSH exposto + DVWA (via Docker) + agente Wazuh | Ubuntu Server 24.04 LTS | 10.0.0.20 |
 | Attacker | Origem dos ataques simulados | Kali Linux | 10.0.0.30 |
 
+```mermaid
+flowchart LR
+    A["Attacker<br/>Kali Linux<br/>10.0.0.30"] -- "Hydra (SSH) e SQLi (HTTP)" --> V["Victim<br/>Ubuntu Server + DVWA<br/>10.0.0.20"]
+    V -- "Agente Wazuh envia logs" --> M["Manager<br/>Wazuh SIEM<br/>10.0.0.10"]
+    M -- "Alertas e regras customizadas" --> D(("Dashboard"))
+```
+
 Rede interna dedicada (`soclab`) no VirtualBox, com adaptador host-only adicional em cada VM para acesso via SSH e ao dashboard a partir do host, sem depender do console gráfico.
 
 ## Vetores de ataque simulados
@@ -63,6 +70,7 @@ Os dois vetores já concluídos (T1110 e T1190) foram escolhidos por cobrirem su
 
 - [Setup completo do ambiente](./setup.md)
 - [Desafios técnicos e soluções](./troubleshooting.md)
+- [Regras customizadas do Wazuh](./rules/local_rules.xml)
 - Resultados completos — ver seção "Resultados" acima e tabela de regras em `setup.md`
 
 ## Tecnologias
