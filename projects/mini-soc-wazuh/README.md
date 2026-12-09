@@ -43,6 +43,24 @@ Os dois vetores já concluídos (T1110 e T1190) foram escolhidos por cobrirem su
 | Padrão | 40112: Multiple authentication failures followed by a success | 27s | Sim: regra 2502 classificou 2 tentativas legítimas como ataque |
 | Customizada | 100010: 8+ falhas em 30s do mesmo IP | 7s | Não |
 
+#### Evidências no Wazuh
+
+**Eventos brutos do ataque.** O Hydra, a partir do Attacker (`10.0.0.30`), gera dezenas de falhas de autenticação (regra 5760) em poucos segundos.
+
+![Eventos brutos do ataque com Hydra](img/ssh-eventos-brutos-hydra.png)
+
+**Falso positivo da regra padrão.** Filtrando pela regra 2502 (nível 10), aparecem alertas vindos de `192.168.56.1`, o host de gerência na rede host-only. Era um acesso legítimo, com a senha digitada errada duas vezes, classificado como ataque.
+
+![Regra 2502 disparando para o acesso legítimo](img/ssh-falso-positivo-regra-2502.png)
+
+**Regra nativa 40112.** O alerta de "Multiple authentication failures followed by a success" só aparece às 15:20:26, depois que o ataque já tinha conseguido autenticar.
+
+![Alerta da regra nativa 40112](img/ssh-regra-nativa-40112.png)
+
+**Regra customizada 100010.** O primeiro alerta sai às 15:20:06, ainda durante as tentativas. As falhas legítimas de `192.168.56.1`, logo antes, não dispararam a regra, porque não chegaram ao limite de 8 falhas em 30 segundos.
+
+![Alerta da regra customizada 100010, sem disparo para o acesso legítimo](img/ssh-regra-customizada-100010.png)
+
 ### SQL Injection (T1190)
 
 | Condição | Regra | Td | Severidade / MITRE |
