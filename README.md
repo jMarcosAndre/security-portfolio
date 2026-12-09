@@ -1,43 +1,73 @@
 # SOC Analyst Portfolio
 
-Repositório de estudos e projetos práticos na jornada pra me tornar analista de SOC (Blue Team).
+Projetos práticos e investigações documentadas na minha jornada para atuar como analista de SOC (Blue Team).
+
+> **About (EN):** Systems Analysis and Development student at Fatec Botucatu (Brazil), focused on security operations. This portfolio includes a home SOC lab built with Wazuh, where custom detection rules cut SSH brute force detection time from 27 to 7 seconds, plus documented investigations of real phishing emails and LetsDefend/TryHackMe alerts mapped to MITRE ATT&CK. TOEIC 925 (advanced English).
 
 ## Sobre mim
 
-Estudante de Análise e Desenvolvimento de Sistemas na FATEC Botucatu, com Iniciação Científica (PIBIC/UNESP) desenvolvendo um sistema de gestão laboratorial (Node.js/TypeScript/Prisma). Focado em operações de segurança (SOC/Blue Team), com certificações Cisco Ethical Hacker e IT Essentials, estudando atualmente para o CompTIA Security+.
+Estudante de Análise e Desenvolvimento de Sistemas na Fatec Botucatu. Fui bolsista de Iniciação Científica (PIBIC/UNESP), onde desenvolvi um sistema de gestão de dados de laboratório com controle de acesso, trilha de auditoria e backup automatizado (Node.js, TypeScript e Prisma). Hoje meu foco é operações de segurança: monitoramento, triagem de alertas, engenharia de detecção e resposta a incidentes.
 
-- LinkedIn: [https://www.linkedin.com/in/joaomarcos-vazalmeida/]
-- Contato: [jm.andrevaz@gmail.com]
+- LinkedIn: [linkedin.com/in/joaomarcos-vazalmeida](https://www.linkedin.com/in/joaomarcos-vazalmeida/)
+- Contato: jm.andrevaz@gmail.com
 
-## Certificações
+## Destaque: Mini-SOC com Wazuh
 
-- Cisco Ethical Hacker
-- Cisco IT Essentials
-- AWS Cloud Foundations
-- CompTIA Security+ (em andamento)
-- TryHackMe SOC Level 1 (em andamento)
+Laboratório com 3 VMs isoladas (Manager, Victim e Attacker) para simular ataques e comparar regras de detecção padrão com regras customizadas. Apresentado na 15ª JornaCITEC (Fatec Botucatu).
+
+| Ataque | Técnica | Regra padrão | Regra customizada |
+|---|---|---|---|
+| Força bruta SSH | T1110 | Detecção em 27 s, com falso positivo | Detecção em 7 s, sem falso positivo |
+| SQL Injection (DVWA) | T1190 | Nível 6, sem tag MITRE | Nível 12, com T1190 mapeado |
+
+[Ver o projeto completo](projects/mini-soc-wazuh/README.md)
+
+## Investigações documentadas
+
+| Caso | Tipo | Principais técnicas (MITRE ATT&CK) | Veredito |
+|---|---|---|---|
+| [Alert 01: escalação de privilégio (CVE-2024-49138)](writeups/letsdefend-alerts/alert-01.md) | Alerta LetsDefend | T1059.001, T1068 | Verdadeiro positivo, crítico |
+| [Alert 02: SharePoint ToolShell (CVE-2025-53770)](writeups/letsdefend-alerts/alert-02.md) | Alerta LetsDefend | T1190, T1505.003, T1059.003 | Verdadeiro positivo, crítico |
+| [Alert 03: anexo malicioso explorando CVE-2025-21298](writeups/letsdefend-alerts/alert-03.md) | Alerta LetsDefend | T1566, T1059.001, T1574.002 | Verdadeiro positivo, crítico |
+| [Alert 04: Lumma Stealer via ClickFix](writeups/letsdefend-alerts/alert-04.md) | Alerta LetsDefend | T1204.001, T1059.001, T1574.002, T1027 | Verdadeiro positivo, crítico |
+| [Caso 01: phishing "Amazon Security Update"](writeups/phishing-analysis/analysis-01.md) | E-mail de phishing | T1566.002 | Phishing confirmado |
+| [Caso 02: phishing "Security Alert"](writeups/phishing-analysis/analysis-02.md) | E-mail de phishing | T1566 | Phishing confirmado |
+| [Caso 03: phishing "Bradesco Livelo"](writeups/phishing-analysis/analysis-03.md) | E-mail de phishing real | T1566.002, T1204.001, T1036, T1584 | Phishing confirmado |
+| [Health Hazard: ataque de supply chain via npm](writeups/tryhackme-labs/health-hazard.md) | Lab TryHackMe | T1195.002, T1059, T1027 | Verdadeiro positivo, crítico |
+| [Eviction: CTI com ATT&CK Navigator](writeups/tryhackme-labs/eviction-mitre-navigator.md) | Lab TryHackMe | Mapeamento de TTPs de um APT | Exercício de inteligência |
+
+Todos os indicadores (IPs, domínios e URLs) estão com defang (`hxxp`, `[.]`) para evitar cliques acidentais.
+
+## Próximos projetos
+
+| Ordem | Projeto | Descrição | Status |
+|---|---|---|---|
+| 1 | Reconhecimento no Mini-SOC | Simular port scan com Nmap (T1046), criar a regra de detecção no Wazuh e analisar o tráfego capturado no Wireshark | Planejado |
+| 2 | Análise estática de malware | Triagem de um executável suspeito com pestudio e strings: hashes, importações, IOCs e decodificação de dados ocultos | Planejado |
+| 3 | Enriquecimento automático de IOCs | Script em Python que recebe IPs, domínios e hashes, consulta VirusTotal e AbuseIPDB e gera um relatório pronto para o chamado | Planejado |
+| 4 | Governança do Mini-SOC | Mapeamento do laboratório ao NIST CSF 2.0, política de incidentes e playbooks de resposta (NIST SP 800-61) para os ataques simulados | Planejado |
+
+## Certificações e cursos
+
+- Cisco Ethical Hacker (Cisco Networking Academy)
+- Cisco Introdução à Cibersegurança (Cisco Networking Academy)
+- Cisco IT Essentials (Cisco Networking Academy)
+- AWS Academy Cloud Foundations
+- TOEIC Listening & Reading: 925 pontos
+- CompTIA Security+ (SY0-701): em preparação
+- TryHackMe SOC Level 1: em andamento
+
+## Ferramentas usadas neste portfólio
+
+`Wazuh` `VirtualBox` `Docker` `Kali Linux` `Hydra` `DVWA` `MITRE ATT&CK` `ATT&CK Navigator` `VirusTotal` `CyberChef` `LetsDefend` `TryHackMe`
 
 ## Estrutura do repositório
 
-- **writeups/** → análises e investigações documentadas
-  - phishing-analysis/
-  - letsdefend-alerts/
-  - network-analysis/
-- **projects/** → projetos técnicos construídos do zero
-
-## Projetos
-
-| Projeto | Descrição | Status |
-|---|---|---|
-| Mini-SOC caseiro (Wazuh + Atomic Red Team) | SIEM próprio simulando técnicas MITRE ATT&CK e criando regras de detecção | Em Andamento |
-| Script de consulta de IOC | Automação em consulta de IPs/hashes via VirusTotal e AbuseIPDB | Planejado |
-| Ponte pra nuvem (CloudTrail/GuardDuty) | Integração de logs de nuvem AWS ao SIEM + CSPM com Terraform/Checkov | Planejado |
-| Regras Sigma | Conversão de detecções pra formato universal, versionadas | Planejado |
-
-## Writeups
-
-Análises de e-mails de phishing reais, alertas investigados no LetsDefend e capturas de tráfego de rede — cada um documentado com contexto, investigação e conclusão.
-
-## Ferramentas e tecnologias
-
-`Wazuh` `Splunk` `Wireshark` `MITRE ATT&CK` `VirusTotal` `AbuseIPDB` `Terraform` `Python`
+```
+projects/
+  mini-soc-wazuh/        laboratório de SOC (setup, regras, troubleshooting)
+writeups/
+  letsdefend-alerts/     alertas investigados no LetsDefend
+  phishing-analysis/     análises de e-mails de phishing
+  tryhackme-labs/        laboratórios do TryHackMe
+```
