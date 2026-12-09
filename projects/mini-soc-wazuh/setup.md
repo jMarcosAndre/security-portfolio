@@ -2,11 +2,11 @@
 
 ## 1. Infraestrutura de VMs
 
-As VMs Victim e Manager rodam Ubuntu Server 24.04 LTS (sem interface gráfica) — decisão tomada por dois motivos: economia de RAM (essencial rodando 3 VMs simultâneas num único notebook) e fidelidade a um cenário real, já que servidores de produção e SIEMs corporativos não rodam com GUI.
+As VMs Victim e Manager rodam Ubuntu Server 24.04 LTS (sem interface gráfica), decisão tomada por dois motivos: economia de RAM (essencial rodando 3 VMs simultâneas num único notebook) e fidelidade a um cenário real, já que servidores de produção e SIEMs corporativos não rodam com GUI.
 
 | VM | RAM | Disco |
 |---|---|---|
-| Manager | 4096 MB | 40 GB (redimensionado de 20GB para 40GB após falha do wazuh-indexer por disco cheio — ver troubleshooting) |
+| Manager | 4096 MB | 40 GB (redimensionado de 20GB para 40GB após falha do wazuh-indexer por disco cheio, ver troubleshooting) |
 | Victim | 2048 MB | padrão |
 | Attacker (Kali) | 2048 MB | padrão |
 
@@ -18,7 +18,7 @@ Servidor Wazuh instalado na VM Manager (10.0.0.10), responsável por receber log
 
 ## 3. Agente Wazuh na Victim
 
-Instalado na VM Victim (10.0.0.20), reportando ao Manager. A fonte de log do Apache foi configurada em `/var/ossec/etc/ossec.conf` (bloco `localfile`), apontando para o log exportado do container do DVWA (ver item 4) — essencial para que a detecção de SQL Injection funcione:
+Instalado na VM Victim (10.0.0.20), reportando ao Manager. A fonte de log do Apache foi configurada em `/var/ossec/etc/ossec.conf` (bloco `localfile`), apontando para o log exportado do container do DVWA (ver item 4), essencial para que a detecção de SQL Injection funcione:
 
 ```xml
 <localfile>
@@ -34,7 +34,7 @@ sudo systemctl restart wazuh-agent
 
 DVWA (Damn Vulnerable Web Application) implantado via Docker na Victim, servindo como alvo para os testes de SQL Injection.
 
-**Detalhe crítico:** o container precisa ser criado com o log do Apache **exposto ao host via volume** desde a criação — sem isso, o agente Wazuh não enxerga o log, mesmo com a fonte configurada corretamente no `ossec.conf` (volume não pode ser adicionado a um container já existente, precisa recriar):
+**Detalhe crítico:** o container precisa ser criado com o log do Apache **exposto ao host via volume** desde a criação. Sem isso, o agente Wazuh não enxerga o log, mesmo com a fonte configurada corretamente no `ossec.conf` (volume não pode ser adicionado a um container já existente, precisa recriar):
 
 ```bash
 sudo mkdir -p /var/log/dvwa-apache
@@ -43,9 +43,9 @@ sudo docker run -d -p 80:80 --name dvwa -v /var/log/dvwa-apache:/var/log/apache2
 
 Setup do banco: `http://10.0.0.20/setup.php` → **Create / Reset Database**. Login padrão `admin`/`password`. Ajustar **DVWA Security** para `low`.
 
-## 5. Attacker — Kali Linux
+## 5. Attacker: Kali Linux
 
-A primeira tentativa usou uma imagem Kali de terceiros (Cisco/NetAcad), que se mostrou **incompatível** com a arquitetura da VM — todos os binários falhavam com `cannot execute binary file`. A VM foi recriada do zero com a **ISO oficial do Kali Linux** (Installer Image, 64-bit), disponível em kali.org.
+A primeira tentativa usou uma imagem Kali de terceiros (Cisco/NetAcad), que se mostrou **incompatível** com a arquitetura da VM: todos os binários falhavam com `cannot execute binary file`. A VM foi recriada do zero com a **ISO oficial do Kali Linux** (Installer Image, 64-bit), disponível em kali.org.
 
 Configurado com IP 10.0.0.30 na rede interna `soclab`. Diferente das VMs Ubuntu Server (que usam netplan), o Kali usa **NetworkManager**, e a configuração de IP estático foi feita via `nmcli`:
 
@@ -61,7 +61,7 @@ Hydra e Nmap já vêm pré-instalados na distribuição.
 
 ## 6. Regras de detecção customizadas
 
-Criadas em `/var/ossec/etc/rules/local_rules.xml` na Manager. **Atenção:** o arquivo já vem com um exemplo padrão usando o ID `100001` — regras novas devem usar IDs a partir de `100010` para evitar conflito.
+Criadas em `/var/ossec/etc/rules/local_rules.xml` na Manager. **Atenção:** o arquivo já vem com um exemplo padrão usando o ID `100001`. Regras novas devem usar IDs a partir de `100010` para evitar conflito.
 
 ```xml
 <group name="local,ssh_bruteforce,">
@@ -103,4 +103,4 @@ Para cada teste, o horário exato (`date -u +"%Y-%m-%d %H:%M:%S UTC"`) foi anota
 
 Dashboard Wazuh acessível via navegador (`https://10.0.0.10` ou pelo IP host-only da Manager), com o agente da Victim aparecendo como ativo e reportando eventos.
 
-Gerenciamento das três VMs feito via SSH a partir do host (PowerShell/Windows Terminal), usando os IPs da rede host-only de cada uma — elimina a dependência do console gráfico do VirtualBox para o dia a dia.
+Gerenciamento das três VMs feito via SSH a partir do host (PowerShell/Windows Terminal), usando os IPs da rede host-only de cada uma, o que elimina a dependência do console gráfico do VirtualBox para o dia a dia.
