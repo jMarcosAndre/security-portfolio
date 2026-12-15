@@ -41,12 +41,14 @@ Todos os indicadores (IPs, domínios e URLs) estão com defang (`hxxp`, `[.]`) p
 
 ## Próximos projetos
 
-| Ordem | Projeto | Descrição | Status |
+| Ordem | Projeto | Descrição | Previsão |
 |---|---|---|---|
-| 1 | Investigação de tráfego malicioso (PCAP) | Análise no Wireshark de uma captura real de infecção: identificar o host comprometido, o download do malware e a comunicação com o C2, extrair IOCs e entregar um relatório de incidente | Planejado |
-| 2 | Análise estática de malware | Triagem de um executável suspeito com pestudio e strings: hashes, importações, IOCs e decodificação de dados ocultos | Planejado |
-| 3 | Enriquecimento automático de IOCs | Script em Python que recebe IPs, domínios e hashes, consulta VirusTotal e AbuseIPDB e gera um relatório pronto para o chamado | Planejado |
-| 4 | Governança do Mini-SOC | Mapeamento do laboratório ao NIST CSF 2.0, política de incidentes e playbooks de resposta (NIST SP 800-61) para os ataques simulados | Planejado |
+| 1 | Investigação de tráfego malicioso (PCAP) | Análise no Wireshark de uma captura real de infecção: identificar o host comprometido, o download do malware e a comunicação com o C2, extrair IOCs e entregar um relatório de incidente | Dez/2026 |
+| 2 | Detecção de persistência no Windows | Nova VM Windows no Mini-SOC com Sysmon e agente Wazuh. Simular tarefa agendada (T1053.005) e chave Run (T1547.001) e criar regras de detecção para cada técnica | Jan/2027 |
+| 3 | Relatório de inteligência 02 | Investigação de um golpe recente com urlscan.io, VirusTotal, WHOIS e crt.sh, com julgamentos de confiança, mapeamento ATT&CK e IOCs | Jan/2027 |
+| 4 | Análise estática de malware | Triagem de um executável suspeito com pestudio e strings: hashes, importações, IOCs e decodificação de dados ocultos | Fev/2027 |
+| 5 | Enriquecimento automático de IOCs | Script em Python que recebe IPs, domínios e hashes, consulta VirusTotal e AbuseIPDB e gera um relatório pronto para o chamado | Fev/2027 |
+| 6 | Governança do Mini-SOC (ISO 27001 e NIST CSF) | Declaração de Aplicabilidade (SoA) com os controles do Anexo A aplicáveis ao laboratório, status e evidências tiradas do Wazuh, mapeamento ao NIST CSF 2.0 e playbooks de resposta (NIST SP 800-61) | Mar/2027 |
 
 ## Certificações e cursos
 
