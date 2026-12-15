@@ -1,4 +1,4 @@
-# SOC Analyst Portfolio
+# Security Portfolio
 
 Projetos práticos e investigações documentadas na minha jornada para atuar como analista de SOC (Blue Team).
 
